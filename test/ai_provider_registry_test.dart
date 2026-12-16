@@ -10,10 +10,19 @@ void main() {
     expect(AiProviderRegistry.detect('nvapi-example').kind, AiProviderKind.nvidia);
     expect(AiProviderRegistry.detect('r8_example').kind, AiProviderKind.replicate);
     expect(AiProviderRegistry.detect('unknown-example').kind, AiProviderKind.custom);
+    expect(AiProviderRegistry.byKind(AiProviderKind.exaSearch).defaultBaseUrl, 'https://api.exa.ai');
+    expect(AiProviderRegistry.byKind(AiProviderKind.exaSearch).category, AiProviderCategory.search);
   });
 
   test('catalog contains both OpenAI-compatible and native providers', () {
     expect(AiProviderRegistry.definitions.any((item) => item.openAiCompatible), isTrue);
     expect(AiProviderRegistry.definitions.any((item) => !item.openAiCompatible), isTrue);
+  });
+
+  test('search provider is separated from model providers', () {
+    final modelProviders = AiProviderRegistry.definitions.where((item) => item.category == AiProviderCategory.model);
+    final searchProviders = AiProviderRegistry.definitions.where((item) => item.category == AiProviderCategory.search);
+    expect(modelProviders.any((item) => item.kind == AiProviderKind.exaSearch), isFalse);
+    expect(searchProviders.map((item) => item.kind), contains(AiProviderKind.exaSearch));
   });
 }

@@ -6,7 +6,9 @@ import '../data/secure_api_key_store.dart';
 import '../domain/ai_provider.dart';
 
 class AiProviderSettingsPage extends StatefulWidget {
-  const AiProviderSettingsPage({super.key});
+  const AiProviderSettingsPage({super.key, this.category = AiProviderCategory.model});
+
+  final AiProviderCategory category;
 
   @override
   State<AiProviderSettingsPage> createState() => _AiProviderSettingsPageState();
@@ -33,7 +35,7 @@ class _AiProviderSettingsPageState extends State<AiProviderSettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('مزودات الذكاء الاصطناعي')),
+      appBar: AppBar(title: Text(widget.category == AiProviderCategory.search ? 'مزودات البحث' : 'مزودات الذكاء الاصطناعي')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -48,7 +50,7 @@ class _AiProviderSettingsPageState extends State<AiProviderSettingsPage> {
             ),
           ),
           const SizedBox(height: 16),
-          ...AiProviderRegistry.definitions.map(_providerTile),
+          ...AiProviderRegistry.definitions.where((provider) => provider.category == widget.category).map(_providerTile),
         ],
       ),
     );

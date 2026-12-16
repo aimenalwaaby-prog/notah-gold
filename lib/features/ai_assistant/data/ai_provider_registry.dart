@@ -67,6 +67,16 @@ class AiProviderRegistry {
       openAiCompatible: false,
     ),
     AiProviderDefinition(
+      kind: AiProviderKind.exaSearch,
+      category: AiProviderCategory.search,
+      name: 'Exa Search',
+      description: 'بحث ويب مخصص للوكلاء مع استخراج المحتوى عند الطلب.',
+      keyPrefix: null,
+      defaultBaseUrl: 'https://api.exa.ai',
+      openAiCompatible: false,
+      requiresModelOrVersion: false,
+    ),
+    AiProviderDefinition(
       kind: AiProviderKind.custom,
       name: 'مزود مخصص',
       description: 'للمفاتيح غير المعروفة أو أي API متوافق مع OpenAI.',

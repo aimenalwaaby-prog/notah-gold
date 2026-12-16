@@ -1,3 +1,5 @@
+enum AiProviderCategory { model, search }
+
 enum AiProviderKind {
   groq,
   openRouter,
@@ -7,12 +9,14 @@ enum AiProviderKind {
   nvidia,
   replicate,
   fal,
+  exaSearch,
   custom,
 }
 
 class AiProviderDefinition {
   const AiProviderDefinition({
     required this.kind,
+    this.category = AiProviderCategory.model,
     required this.name,
     required this.description,
     required this.keyPrefix,
@@ -22,6 +26,7 @@ class AiProviderDefinition {
   });
 
   final AiProviderKind kind;
+  final AiProviderCategory category;
   final String name;
   final String description;
   final String? keyPrefix;
