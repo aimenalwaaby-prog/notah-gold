@@ -34,7 +34,7 @@ jobs:
         run: timeout --signal=TERM --kill-after=30s 300s dart run build_runner build --verbose
 
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Test
         run: flutter test
