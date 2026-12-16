@@ -1,10 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:drift/native.dart';
-
 import '../database/app_database.dart';
+import '../database/database_connection.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
-  final database = AppDatabase(NativeDatabase.memory());
+  final database = AppDatabase(openAppDatabase());
   ref.onDispose(database.close);
   return database;
 });

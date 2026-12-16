@@ -7,6 +7,7 @@
 - واجهة Flutter Material 3 عربية RTL.
 - ثيم ذهبي قابل للتبديل بين الوضع الليلي والنهاري.
 - حالة مؤقتة للعرض الأولي داخل `AppState`.
+- اتصال SQLite دائم عبر Drift و`NativeDatabase.createInBackground` مع حقنه عبر Riverpod.
 - شاشات Dashboard وNotes وTasks وSettings.
 
 ## الخطوة التالية
