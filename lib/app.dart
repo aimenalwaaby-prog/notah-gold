@@ -153,7 +153,25 @@ class _TasksPage extends StatefulWidget {
 }
 class _TasksPageState extends State<_TasksPage> {
   @override
-  Widget build(BuildContext context) => _PageLayout(title: 'المهام', subtitle: 'خطوة صغيرة كل يوم تصنع فرقًا كبيرًا.', actions: [IconButton(onPressed: () => _showTaskDialog(context, widget.onAddTask), icon: const Icon(Icons.add_rounded))], child: Column(children: widget.tasks.map((task) => Card(margin: const EdgeInsets.only(bottom: 10), child: CheckboxListTile(value: task.done, onChanged: (value) => setState(() => task.done = value ?? false), title: Text(task.title, style: TextStyle(decoration: task.done ? TextDecoration.lineThrough : null)), subtitle: Text('أولوية ${task.priority}'), secondary: Icon(task.priority == 'عالية' ? Icons.flag : Icons.low_priority, color: task.priority == 'عالية' ? Colors.redAccent : AppTheme.gold))).toList()));
+  Widget build(BuildContext context) {
+    return _PageLayout(
+      title: 'المهام',
+      subtitle: 'خطوة صغيرة كل يوم تصنع فرقًا كبيرًا.',
+      actions: [IconButton(onPressed: () => _showTaskDialog(context, widget.onAddTask), icon: const Icon(Icons.add_rounded))],
+      child: Column(
+        children: widget.tasks.map((task) => Card(
+          margin: const EdgeInsets.only(bottom: 10),
+          child: CheckboxListTile(
+            value: task.done,
+            onChanged: (value) => setState(() => task.done = value ?? false),
+            title: Text(task.title, style: TextStyle(decoration: task.done ? TextDecoration.lineThrough : null)),
+            subtitle: Text('أولوية ${task.priority}'),
+            secondary: Icon(task.priority == 'عالية' ? Icons.flag : Icons.low_priority, color: task.priority == 'عالية' ? Colors.redAccent : AppTheme.gold),
+          ),
+        )).toList(),
+      ),
+    );
+  }
 }
 
 class _SettingsPage extends StatelessWidget {
@@ -161,19 +179,39 @@ class _SettingsPage extends StatelessWidget {
   final bool isDark;
   final VoidCallback onToggleTheme;
   @override
-  Widget build(BuildContext context) => _PageLayout(title: 'الإعدادات', subtitle: 'خصّص تجربتك واحفظ بياناتك تحت سيطرتك.', child: Card(child: Column(children: [SwitchListTile(value: isDark, onChanged: (_) => onToggleTheme(), title: const Text('الوضع الليلي'), subtitle: const Text('مظهر مريح للعين في الإضاءة المنخفضة'), secondary: const Icon(Icons.dark_mode_outlined)), const Divider(height: 1), ListTile(leading: const Icon(Icons.auto_awesome_outlined), title: const Text('مزودات الذكاء الاصطناعي'), subtitle: const Text('أضف مفتاحك أو استخدم مزودًا مخصصًا'), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiProviderSettingsPage()))), ListTile(leading: const Icon(Icons.travel_explore_outlined), title: const Text('مزودات البحث'), subtitle: const Text('Exa ومزودات البحث المستقبلية'), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiProviderSettingsPage(category: AiProviderCategory.search)))), const Divider(height: 1), const ListTile(leading: Icon(Icons.shield_outlined), title: Text('الخصوصية أولًا'), subtitle: Text('البيانات الأساسية محلية في جهازك')), const ListTile(leading: Icon(Icons.info_outline), title: Text('حول Notah Gold'), subtitle: Text('الإصدار التأسيسي 0.1.0 · GPL-3.0-or-later'))])));
+  Widget build(BuildContext context) {
+    return _PageLayout(
+      title: 'الإعدادات',
+      subtitle: 'خصّص تجربتك واحفظ بياناتك تحت سيطرتك.',
+      child: Card(
+        child: Column(
+          children: [
+            SwitchListTile(value: isDark, onChanged: (_) => onToggleTheme(), title: const Text('الوضع الليلي'), subtitle: const Text('مظهر مريح للعين في الإضاءة المنخفضة'), secondary: const Icon(Icons.dark_mode_outlined)),
+            const Divider(height: 1),
+            ListTile(leading: const Icon(Icons.auto_awesome_outlined), title: const Text('مزودات الذكاء الاصطناعي'), subtitle: const Text('أضف مفتاحك أو استخدم مزودًا مخصصًا'), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiProviderSettingsPage()))),
+            ListTile(leading: const Icon(Icons.travel_explore_outlined), title: const Text('مزودات البحث'), subtitle: const Text('Exa ومزودات البحث المستقبلية'), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiProviderSettingsPage(category: AiProviderCategory.search)))),
+            const Divider(height: 1),
+            const ListTile(leading: Icon(Icons.shield_outlined), title: Text('الخصوصية أولًا'), subtitle: Text('البيانات الأساسية محلية في جهازك')),
+            const ListTile(leading: Icon(Icons.info_outline), title: Text('حول Notah Gold'), subtitle: Text('الإصدار التأسيسي 0.1.0 · GPL-3.0-or-later')),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _PlaceholderPage extends StatelessWidget {
   const _PlaceholderPage({required this.icon, required this.title, required this.message});
   final IconData icon; final String title; final String message;
-  @override Widget build(BuildContext context) => _PageLayout(title: title, subtitle: 'قريبًا في مساحة العمل الذهبية.', child: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(icon, size: 72, color: AppTheme.gold), const SizedBox(height: 18), Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium)])));
+  @override
+  Widget build(BuildContext context) => _PageLayout(title: title, subtitle: 'قريبًا في مساحة العمل الذهبية.', child: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(icon, size: 72, color: AppTheme.gold), const SizedBox(height: 18), Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium)])));
 }
 
 class _PageLayout extends StatelessWidget {
   const _PageLayout({required this.title, required this.subtitle, required this.child, this.actions = const []});
   final String title, subtitle; final Widget child; final List<Widget> actions;
-  @override Widget build(BuildContext context) => SingleChildScrollView(padding: const EdgeInsets.fromLTRB(28, 28, 28, 40), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1000), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)), const SizedBox(height: 6), Text(subtitle, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Theme.of(context).hintColor))])), ...actions]), const SizedBox(height: 28), child])));
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(padding: const EdgeInsets.fromLTRB(28, 28, 28, 40), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1000), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)), const SizedBox(height: 6), Text(subtitle, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Theme.of(context).hintColor))])), ...actions]), const SizedBox(height: 28), child])));
 }
 
 class _Logo extends StatelessWidget { const _Logo({required this.compact}); final bool compact; @override Widget build(BuildContext context) => compact ? const Icon(Icons.auto_stories_rounded, color: AppTheme.gold, size: 30) : const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: Row(children: [Icon(Icons.auto_stories_rounded, color: AppTheme.gold), SizedBox(width: 8), Text('NOTAH GOLD', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1.2))])); }
