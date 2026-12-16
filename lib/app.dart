@@ -255,10 +255,10 @@ class _StatCard extends StatelessWidget {
           child: Row(children: [
             CircleAvatar(backgroundColor: color.withOpacity(.15), foregroundColor: color, child: Icon(icon)),
             const SizedBox(width: 12),
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(value, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
               Text(label, style: Theme.of(context).textTheme.bodySmall),
-            ]),
+            ])),
           ]),
         ),
       ),
