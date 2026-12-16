@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'core/theme/app_theme.dart';
+import 'features/ai_assistant/presentation/ai_provider_settings_page.dart';
 import 'shared/models/work_models.dart';
 
 class NotahGoldApp extends StatefulWidget {
@@ -159,7 +160,7 @@ class _SettingsPage extends StatelessWidget {
   final bool isDark;
   final VoidCallback onToggleTheme;
   @override
-  Widget build(BuildContext context) => _PageLayout(title: 'الإعدادات', subtitle: 'خصّص تجربتك واحفظ بياناتك تحت سيطرتك.', child: Card(child: Column(children: [SwitchListTile(value: isDark, onChanged: (_) => onToggleTheme(), title: const Text('الوضع الليلي'), subtitle: const Text('مظهر مريح للعين في الإضاءة المنخفضة'), secondary: const Icon(Icons.dark_mode_outlined)), const Divider(height: 1), const ListTile(leading: Icon(Icons.shield_outlined), title: Text('الخصوصية أولًا'), subtitle: Text('البيانات الأساسية محلية في جهازك')), const ListTile(leading: Icon(Icons.info_outline), title: Text('حول Notah Gold'), subtitle: Text('الإصدار التأسيسي 0.1.0 · GPL-3.0-or-later'))])));
+  Widget build(BuildContext context) => _PageLayout(title: 'الإعدادات', subtitle: 'خصّص تجربتك واحفظ بياناتك تحت سيطرتك.', child: Card(child: Column(children: [SwitchListTile(value: isDark, onChanged: (_) => onToggleTheme(), title: const Text('الوضع الليلي'), subtitle: const Text('مظهر مريح للعين في الإضاءة المنخفضة'), secondary: const Icon(Icons.dark_mode_outlined)), const Divider(height: 1), ListTile(leading: const Icon(Icons.auto_awesome_outlined), title: const Text('مزودات الذكاء الاصطناعي'), subtitle: const Text('أضف مفتاحك أو استخدم مزودًا مخصصًا'), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiProviderSettingsPage()))), const Divider(height: 1), const ListTile(leading: Icon(Icons.shield_outlined), title: Text('الخصوصية أولًا'), subtitle: Text('البيانات الأساسية محلية في جهازك')), const ListTile(leading: Icon(Icons.info_outline), title: Text('حول Notah Gold'), subtitle: Text('الإصدار التأسيسي 0.1.0 · GPL-3.0-or-later'))])));
 }
 
 class _PlaceholderPage extends StatelessWidget {
