@@ -29,7 +29,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: brightness == Brightness.dark ? const Color(0xFF242424) : Colors.white,
         elevation: 0,
         margin: EdgeInsets.zero,
