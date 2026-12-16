@@ -211,11 +211,60 @@ class _PageLayout extends StatelessWidget {
   const _PageLayout({required this.title, required this.subtitle, required this.child, this.actions = const []});
   final String title, subtitle; final Widget child; final List<Widget> actions;
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(padding: const EdgeInsets.fromLTRB(28, 28, 28, 40), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1000), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)), const SizedBox(height: 6), Text(subtitle, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Theme.of(context).hintColor))])), ...actions]), const SizedBox(height: 28), child])));
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(28, 28, 28, 40),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1000),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(children: [
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title, style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 6),
+                  Text(subtitle, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Theme.of(context).hintColor)),
+                ])),
+                ...actions,
+              ]),
+              const SizedBox(height: 28),
+              child,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _Logo extends StatelessWidget { const _Logo({required this.compact}); final bool compact; @override Widget build(BuildContext context) => compact ? const Icon(Icons.auto_stories_rounded, color: AppTheme.gold, size: 30) : const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: Row(children: [Icon(Icons.auto_stories_rounded, color: AppTheme.gold), SizedBox(width: 8), Text('NOTAH GOLD', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1.2))])); }
-class _StatCard extends StatelessWidget { const _StatCard({required this.icon, required this.label, required this.value, required this.color}); final IconData icon; final String label, value; final Color color; @override Widget build(BuildContext context) => SizedBox(width: 210, child: Card(child: Padding(padding: const EdgeInsets.all(18), child: Row(children: [CircleAvatar(backgroundColor: color.withOpacity(.15), foregroundColor: color, child: Icon(icon)), const SizedBox(width: 12), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(value, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)), Text(label, style: Theme.of(context).textTheme.bodySmall)])]))); }
+class _StatCard extends StatelessWidget {
+  const _StatCard({required this.icon, required this.label, required this.value, required this.color});
+  final IconData icon;
+  final String label, value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 210,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Row(children: [
+            CircleAvatar(backgroundColor: color.withOpacity(.15), foregroundColor: color, child: Icon(icon)),
+            const SizedBox(width: 12),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(value, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+              Text(label, style: Theme.of(context).textTheme.bodySmall),
+            ]),
+          ]),
+        ),
+      ),
+    );
+  }
+}
 class _QuickAction extends StatelessWidget { const _QuickAction({required this.icon, required this.label, required this.onTap}); final IconData icon; final String label; final VoidCallback onTap; @override Widget build(BuildContext context) => OutlinedButton.icon(onPressed: onTap, icon: Icon(icon), label: Text(label), style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14), foregroundColor: AppTheme.gold, side: const BorderSide(color: AppTheme.gold))); }
 class _NoteTile extends StatelessWidget { const _NoteTile({required this.note}); final NoteItem note; @override Widget build(BuildContext context) => Card(child: ListTile(leading: Icon(note.pinned ? Icons.push_pin : Icons.note_alt_outlined, color: AppTheme.gold), title: Text(note.title, style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(note.preview), trailing: const Icon(Icons.chevron_left))); }
 
