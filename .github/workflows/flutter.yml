@@ -31,7 +31,7 @@ jobs:
         run: flutter pub get
 
       - name: Generate Drift code
-        run: timeout --signal=TERM --kill-after=30s 300s dart run build_runner build --delete-conflicting-outputs --verbose
+        run: timeout --signal=TERM --kill-after=30s 300s dart run build_runner build --verbose
 
       - name: Analyze
         run: flutter analyze
